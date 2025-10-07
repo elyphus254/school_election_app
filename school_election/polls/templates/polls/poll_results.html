@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ poll.title }} - Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #555;
+            margin-top: 25px;
+        }
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            background: #fff;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #e9ecef;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ poll.title }} - Results</h1>
+    {% if poll.description %}
+        <p>{{ poll.description }}</p>
+    {% endif %}
+
+    {% for position in poll.positions.all %}
+        <h2>{{ position.name }}</h2>
+        <table>
+            <tr>
+                <th>Candidate</th>
+                <th>Votes</th>
+            </tr>
+            {% for candidate in position.candidates.all %}
+                <tr>
+                    <td>{{ candidate.name }}</td>
+                    <td>{{ candidate.vote_set.count }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="2">No candidates available.</td></tr>
+            {% endfor %}
+        </table>
+    {% endfor %}
+
+    <p><a href="{% url 'poll_list' %}">← Back to Polls</a></p>
+</body>
+</html>

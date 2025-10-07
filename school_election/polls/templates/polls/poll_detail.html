@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+  <title>{{ poll.title }}</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background-color: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 70%;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2b5876;
+    }
+
+    .top-bar {
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .position {
+      margin-top: 30px;
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+
+    .candidate {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background-color: #fafafa;
+      transition: 0.2s;
+    }
+
+    .candidate:hover {
+      background-color: #eef4ff;
+    }
+
+    .candidate img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ccc;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 30px;
+      background: #2b5876;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d3d54;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      Welcome, <strong>{{ request.user.username }}</strong> |
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+    <h2>{{ poll.title }}</h2>
+    <p>{{ poll.description }}</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      {% for position in positions %}
+        <div class="position">
+          <h3>{{ position.name }}</h3>
+          {% for candidate in position.candidates.all %}
+            <label class="candidate">
+              <input type="radio" name="{{ position.id }}" value="{{ candidate.id }}">
+              {% if candidate.photo %}
+                <img src="{{ candidate.photo.url }}" alt="{{ candidate.name }}">
+              {% else %}
+                <img src="https://via.placeholder.com/70" alt="No photo">
+              {% endif %}
+              <span>{{ candidate.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <button type="submit">Submit Vote</button>
+    </form>
+  </div>
+</body>
+</html>

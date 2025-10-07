@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Active Polls</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #222;
+      margin-top: 40px;
+      font-size: 32px;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    a.logout {
+      color: #ff4d4d;
+      font-weight: bold;
+    }
+
+    a.logout:hover {
+      color: #d60000;
+      text-decoration: underline;
+    }
+
+    ul {
+      list-style-type: none;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      padding: 0;
+    }
+
+    li {
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      color: white;
+      margin: 12px 0;
+      padding: 20px 25px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg, #2193b0, #6dd5ed);
+    }
+
+    li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+    }
+
+    li a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Active Polls</h2>
+  <p>Welcome, {{ request.user.username }} | 
+     <a href="{% url 'logout' %}" class="logout">Logout</a>
+  </p>
+
+  <ul>
+    {% for poll in polls %}
+      <li>
+        <a href="{% url 'poll_detail' poll.id %}">{{ poll.title }}</a>
+      </li>
+    {% empty %}
+      <li>No active polls right now.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

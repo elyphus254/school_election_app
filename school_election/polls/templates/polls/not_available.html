@@ -1,0 +1,11 @@
+<h2>Results for {{ poll.title }}</h2>
+<p>Welcome, {{ request.user.username }} | <a href="{% url 'logout' %}">Logout</a></p>
+
+{% for result in results %}
+  <h3>{{ result.position.name }}</h3>
+  <ul>
+    {% for name, count in result.votes.items %}
+      <li>{{ name }}: {{ count }} votes</li>
+    {% endfor %}
+  </ul>
+{% endfor %}
